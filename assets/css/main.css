@@ -1,0 +1,221 @@
+:root {
+    --primary: #1769aa;
+    --background: #f2f5f9;
+    --surface: #ffffff;
+    --text: #243447;
+    --muted: #718096;
+    --border: #dce3ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.app-header {
+    background: #142b45;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.app-header h1 { margin: 0 0 8px; }
+.app-header p { margin: 0; color: #b8cce0; }
+
+#app {
+    width: min(1100px, 94%);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.control-panel h2 { margin-top: 0; font-size: 1.2rem; }
+
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label { font-weight: bold; font-size: 0.95rem; }
+
+.system-select, .input-field {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fafbfc;
+    width: 100%;
+}
+
+.input-field:focus, .system-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #ffffff;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.primary-btn:hover { background: #12548a; }
+
+/* تثبيت أبعاد الرسم لمنع التشوه */
+#response-chart {
+    width: 100%;
+    height: 400px; 
+    position: relative;
+}
+
+#test-results { line-height: 1.8; overflow-wrap: anywhere; }
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label { font-size: 0.85rem; color: var(--muted); }
+.metric-value { font-weight: bold; font-size: 1.1rem; color: var(--primary); }
+
+/* تنسيق جدول القيم التفصيلية */
+.details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.details-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #edf2f7;
+    vertical-align: middle;
+}
+
+/* العمود الأول: العناوين العربية (يمين) */
+.details-table td:first-child {
+    text-align: right;
+    font-weight: bold;
+    color: #d35400;
+    width: 50%;
+}
+
+/* العمود الثاني: القيم والأرقام (يسار) */
+.details-table td:last-child {
+    text-align: left;
+    color: #2980b9;
+    direction: ltr;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+}
+
+/* تنسيق صندوق المعادلات الرياضية */
+.equation-box {
+    background: #f7f9fc;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+    text-align: center;
+    direction: ltr; 
+    overflow-x: auto;
+    white-space: nowrap; 
+}
+
+/* تنسيق زر التكبير */
+.secondary-btn {
+    background: #8e44ad;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.secondary-btn:hover { background: #732d91; }
+
+/* تنسيق ملء الشاشة */
+#chart-card:fullscreen {
+    background: white;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+}
+
+#chart-card:fullscreen #response-chart {
+    flex: 1;
+    height: calc(100vh - 80px);
+    width: 100%;
+}
+
+.system-select {
+    padding: 14px 15px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text);
+    background-color: #ffffff;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    
+    /* إزالة السهم الافتراضي وإضافة سهم مخصص */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%231769aa%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center; /* وضع السهم على اليسار لأن الاتجاه عربي */
+    background-size: 12px;
+}
+
+.system-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.2);
+}
